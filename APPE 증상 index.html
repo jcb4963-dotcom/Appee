@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>급성 충수염 시간별 경과 및 병태생리 가이드 (조정형)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: #f8fafc; 
+            color: #1e293b; 
+            line-height: 1.6; 
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            height: 280px; 
+        }
+        .timeline-card { 
+            transition: transform 0.2s ease, box-shadow 0.2s ease; 
+        }
+        .timeline-card:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08); 
+        }
+        .stage-badge { 
+            padding: 2px 10px; 
+            border-radius: 9999px; 
+            font-weight: 700; 
+            font-size: 0.75rem; 
+            text-transform: uppercase; 
+        }
+        .migration-arrow { 
+            border-left: 2px dashed #cbd5e1; 
+            height: 30px; 
+            margin-left: 18px; 
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="max-w-7xl mx-auto mb-10 text-center">
+        <h1 class="text-2xl md:text-4xl font-extrabold text-blue-700 mb-2">급성 충수염 시간별 경과 및 병태생리</h1>
+        <p class="text-sm md:text-base text-slate-500 max-w-2xl mx-auto">의사용 학습 및 임상 레퍼런스 가이드</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs font-semibold">
+            <span class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded">폐쇄</span>
+            <span class="text-slate-300">➔</span>
+            <span class="bg-teal-100 text-teal-700 px-2.5 py-1 rounded">염증</span>
+            <span class="text-slate-300">➔</span>
+            <span class="bg-orange-100 text-orange-700 px-2.5 py-1 rounded">괴사</span>
+            <span class="text-slate-300">➔</span>
+            <span class="bg-red-100 text-red-700 px-2.5 py-1 rounded">천공</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto space-y-8">
+        <div>
+            <h2 class="text-lg md:text-xl font-bold text-slate-800 border-l-4 border-blue-600 pl-3 mb-2">메인 타임라인 (0 ~ 72시간 경과)</h2>
+            <p class="text-xs md:text-sm text-slate-600">충수의 병리적 진행 과정에 따른 전형적인 증상 변화입니다. 불필요하게 컸던 글자 크기를 조절하여 단정하게 정돈했습니다.</p>
+        </div>
+
+        <!-- 5열 타임라인 카드 배치 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            
+            <!-- 1단계: 0-6시간 -->
+            <div class="timeline-card bg-white p-5 rounded-xl shadow-sm border-t-4 border-blue-400 flex flex-col justify-between">
+                <div>
+                    <span class="stage-badge bg-blue-100 text-blue-700 mb-3 inline-block">0 ~ 6시간</span>
+                    <h3 class="text-base font-bold text-slate-800 mb-3">초기: 내장통 단계</h3>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">병태생리</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-600">충수 내강 폐쇄 및 압력 상승. 내장 신경(T10 데르마톰) 자극 유발.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1.5">핵심 증상</h4>
+                        <ul class="text-xs font-semibold text-slate-800 space-y-1">
+                            <li class="flex items-start gap-1"><span>•</span> <span>식욕 부진 (Anorexia, 약 90%)</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>배꼽 주위의 둔하고 애매한 내장통</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>반사성 오심 및 가벼운 구토</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                    <h4 class="text-[10px] font-bold text-slate-400 mb-0.5">신체 진찰</h4>
+                    <p class="text-[11px] text-slate-600 italic">우하복부 국소 압통 없음</p>
+                </div>
+            </div>
+
+            <!-- 2단계: 6-12시간 -->
+            <div class="timeline-card bg-white p-5 rounded-xl shadow-sm border-t-4 border-teal-400 flex flex-col justify-between">
+                <div>
+                    <span class="stage-badge bg-teal-100 text-teal-700 mb-3 inline-block">6 ~ 12시간</span>
+                    <h3 class="text-base font-bold text-slate-800 mb-3">국소화 단계</h3>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">병태생리</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-600">염증이 장막 벽을 뚫고 나와 인접한 벽측 복막을 직접적 자극.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-teal-600 uppercase tracking-wider mb-1.5">핵심 증상</h4>
+                        <ul class="text-xs font-semibold text-slate-800 space-y-1">
+                            <li class="flex items-start gap-1"><span>•</span> <span>우하복부(RLQ)로 통증 고착/이동</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>보행, 기침 시 울리는 날카로운 격통</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>약한 미열 시작 (37.5°C 안팎)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                    <h4 class="text-[10px] font-bold text-slate-400 mb-0.5">신체 진찰</h4>
+                    <p class="text-[11px] text-slate-600 font-medium text-teal-700">McBurney point 압통, 반발통 및 수의적 근육 경직 시작</p>
+                </div>
+            </div>
+
+            <!-- 3단계: 12-24시간 -->
+            <div class="timeline-card bg-white p-5 rounded-xl shadow-sm border-t-4 border-orange-400 flex flex-col justify-between">
+                <div>
+                    <span class="stage-badge bg-orange-100 text-orange-700 mb-3 inline-block">12 ~ 24시간</span>
+                    <h3 class="text-base font-bold text-slate-800 mb-3">진행성 염증</h3>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">병태생리</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-600">화농성 변화의 급격한 악화. 조직 부종 및 혈류 차단 시작.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-orange-600 uppercase tracking-wider mb-1.5">핵심 증상</h4>
+                        <ul class="text-xs font-semibold text-slate-800 space-y-1">
+                            <li class="flex items-start gap-1"><span>•</span> <span>우하복부 통증의 점진적 악화 및 지속</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>지속적인 식욕 부진 및 반복적인 구토</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>체온 상승 양상 (37.5°C ~ 38.5°C)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                    <h4 class="text-[10px] font-bold text-slate-400 mb-0.5">신체 진찰</h4>
+                    <p class="text-[11px] text-slate-600 font-medium">Psoas sign (+), Obturator sign (+), Rovsing sign (+)</p>
+                </div>
+            </div>
+
+            <!-- 4단계: 24-48시간 -->
+            <div class="timeline-card bg-white p-5 rounded-xl shadow-sm border-t-4 border-red-400 flex flex-col justify-between">
+                <div>
+                    <span class="stage-badge bg-red-100 text-red-700 mb-3 inline-block">24 ~ 48시간</span>
+                    <h3 class="text-base font-bold text-slate-800 mb-3">괴사 및 위기</h3>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">병태생리</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-600">혈류 차단에 따른 조직 괴사 돌입. 미세 천공 발생 위험 극대화.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-red-600 uppercase tracking-wider mb-1.5">핵심 증상</h4>
+                        <ul class="text-xs font-semibold text-slate-800 space-y-1">
+                            <li class="flex items-start gap-1"><span>•</span> <span>참기 힘든 강렬하고 지속적인 복통</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>전신 독성 반응에 따른 빈맥 및 오한</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>고열 반응 발생 (> 38.5°C)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                    <h4 class="text-[10px] font-bold text-slate-400 mb-0.5">신체 진찰</h4>
+                    <p class="text-[11px] text-red-700 font-bold">불수의적 복벽 경직(Involuntary Guarding) 고착</p>
+                </div>
+            </div>
+
+            <!-- 5단계: 48-72시간+ -->
+            <div class="timeline-card bg-slate-900 p-5 rounded-xl shadow-sm border-t-4 border-red-700 flex flex-col justify-between text-white">
+                <div>
+                    <span class="stage-badge bg-red-700 text-white mb-3 inline-block">48 ~ 72시간+</span>
+                    <h3 class="text-base font-bold text-red-400 mb-3">천공 및 복막염</h3>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">병태생리</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-300">충수 벽 파열(천공). 복강 내 화농성 물질 유출로 복막염 발생.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="text-[11px] font-bold text-red-400 uppercase tracking-wider mb-1.5">핵심 증상</h4>
+                        <ul class="text-xs font-semibold text-slate-100 space-y-1">
+                            <li class="flex items-start gap-1"><span>•</span> <span>천공 직후 일시적 완화 후 극심한 전신통</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>고열, 빈호흡, 저혈압 등 패혈증 징후</span></li>
+                            <li class="flex items-start gap-1"><span>•</span> <span>탈수 및 복부 전체의 극렬한 복막염</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-800">
+                    <h4 class="text-[10px] font-bold text-slate-500 mb-0.5">신체 진찰</h4>
+                    <p class="text-[11px] text-red-400 font-bold">판자 같은 복부 강직 (Board-like Rigidity), 장음 소실</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Lab Trend Graph Card -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h3 class="text-sm font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                    <span class="w-1.5 h-3 bg-blue-600 rounded-full"></span> 1. 혈액 검사(Lab) 지표 변화 추이
+                </h3>
+                <p class="text-[11px] text-slate-500 mb-4 italic">초기 6시간 이내 수치는 백혈구 및 CRP 모두 완전히 정상 범주일 수 있음에 주의하십시오.</p>
+                <div class="chart-container">
+                    <canvas id="labTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- ER Clinical Nuances Card -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+                        <span class="w-1.5 h-3 bg-teal-600 rounded-full"></span> 2. 임상 진료 시 핵심 고려사항 (Clinical Pearl)
+                    </h3>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li class="flex items-start gap-1.5">
+                            <span class="text-teal-600 font-bold">•</span>
+                            <span><strong>통증과 구토의 선후 관계:</strong> 반드시 복통이 먼저 선행한 이후 식욕 저하와 오심/구토가 뒤따릅니다. 만약 오심/구토나 설사가 통증보다 먼저였다면 급성위장관염(AGE) 확률이 높습니다.</span>
+                        </li>
+                        <li class="flex items-start gap-1.5">
+                            <span class="text-teal-600 font-bold">•</span>
+                            <span><strong>식욕 부진의 가치:</strong> 식욕(Anorexia) 저하는 진단 예측도가 매우 높습니다. 만약 식욕이 지극히 정상이라면 급성 충수염 진단 가능성은 매우 낮아집니다.</span>
+                        </li>
+                        <li class="flex items-start gap-1.5">
+                            <span class="text-teal-600 font-bold">•</span>
+                            <span><strong>소아 및 노령층 변이:</strong> 노령층은 복막 자극 징후(Guarding, Rigidity)가 위축되어 뚜렷하게 관찰되지 않는 경우가 흔해 진단이 지연되기 쉽습니다.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 mt-4 text-[11px] text-blue-800 leading-relaxed">
+                    <strong>[임상 판독 주의]</strong> 전형적인 통증 이동(Migration) 양상은 확진 환자의 약 50%~70%에서만 나타납니다. 이동 양상이 부재하더라도 임상 의심을 배제해서는 안 됩니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Pain Migration Visual Card -->
+            <div class="lg:col-span-1 bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+                        <span class="w-1.5 h-3 bg-indigo-600 rounded-full"></span> 통증 이동(Migration)의 흐름
+                    </h3>
+                    <div class="flex flex-col items-start px-2">
+                        <div class="bg-blue-500 text-white py-2 px-3 rounded-lg w-full text-center text-xs font-bold shadow-sm">
+                            1. 제대 주변(배꼽 주위) 둔한 내장통
+                        </div>
+                        <div class="migration-arrow"></div>
+                        <div class="bg-teal-500 text-white py-2 px-3 rounded-lg w-full text-center text-xs font-bold shadow-sm">
+                            2. 우하복부(맥버니 포인트) 국소 체성통
+                        </div>
+                        <div class="migration-arrow"></div>
+                        <div class="bg-red-500 text-white py-2 px-3 rounded-lg w-full text-center text-xs font-bold shadow-sm">
+                            3. 전복부 확산 (천공에 따른 범복막염)
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-4 leading-relaxed">
+                    ※ 천공 발생 직후 일시적으로 내압이 감소하며 완화 양상을 보일 수 있으므로 보호자 및 환자 문진 시 오도되지 않도록 유의하십시오.
+                </p>
+            </div>
+
+            <!-- Standard Reference Table Card -->
+            <div class="lg:col-span-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm flex flex-col">
+                <div class="p-4 border-b border-slate-100 bg-slate-50">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                        <span class="w-1.5 h-3 bg-slate-700 rounded-full"></span> 검사항목 수치 요약 레퍼런스
+                    </h3>
+                </div>
+                <div class="overflow-x-auto flex-1">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-600 font-semibold">
+                                <th class="p-3">검사 항목</th>
+                                <th class="p-3">0 - 6시간</th>
+                                <th class="p-3">6 - 24시간</th>
+                                <th class="p-3">24시간 이후</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr>
+                                <td class="p-3 font-semibold bg-slate-50/50">WBC 수치 (cells/μL)</td>
+                                <td class="p-3">정상 범위 가능 (≤ 10,000)</td>
+                                <td class="p-3 text-teal-700 font-semibold">10,000 ~ 18,000 상승</td>
+                                <td class="p-3 text-red-600 font-bold">> 18,000 또는 천공 시 급변</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold bg-slate-50/50">Neutrophil 호중구 비율</td>
+                                <td class="p-3">정상 또는 경미한 상승</td>
+                                <td class="p-3 font-medium text-slate-700">> 75%</td>
+                                <td class="p-3 text-red-600 font-bold">> 85% (Left shift 및 띠세포 증가)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold bg-slate-50/50">CRP Level (mg/L)</td>
+                                <td class="p-3">대부분 정상 범위 유지</td>
+                                <td class="p-3 text-teal-700">점진적 상승 개시</td>
+                                <td class="p-3 text-red-600 font-bold">뚜렷한 고강도 고도 상승</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold bg-slate-50/50">복부 복합 CT 진단 소견</td>
+                                <td class="p-3 italic">폐쇄 초기 모호할 수 있음</td>
+                                <td class="p-3 font-medium text-blue-600">충수 외경 > 6mm 및 벽 비후</td>
+                                <td class="p-3 text-red-600">Free Air 유출 및 국소 농양 관찰</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-[11px] text-slate-400 pt-6 border-t border-slate-200">
+            <p class="mb-1">본 임상 가이드는 의학 교육 및 소장 레퍼런스 용도로 작성되었습니다.</p>
+            <p class="font-semibold text-slate-500">References:</p>
+            <p class="mt-0.5">WSES Jerusalem Guidelines for Acute Appendicitis (2020) | Sabiston Textbook of Surgery, 21st Ed | Schwartz's Principles of Surgery, 11th Ed</p>
+        </footer>
+    </main>
+
+    <script>
+        window.onload = function() {
+            const ctx = document.getElementById('labTrendChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['0시간', '6시간', '12시간', '18시간', '24시간', '48시간', '72시간+'],
+                    datasets: [
+                        {
+                            label: 'WBC Count (x10³ /μL)',
+                            data: [7.2, 8.8, 12.5, 14.8, 16.5, 19.0, 14.5], 
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'CRP Level (mg/L)',
+                            data: [1.2, 2.5, 9.0, 24.0, 48.0, 95.0, 145.0], 
+                            borderColor: '#dc2626',
+                            backgroundColor: 'transparent',
+                            borderDash: [4, 4],
+                            tension: 0.35,
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                boxWidth: 12,
+                                font: {
+                                    size: 10,
+                                    family: 'Pretendard'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            bodyFont: {
+                                family: 'Pretendard',
+                                size: 10
+                            },
+                            titleFont: {
+                                family: 'Pretendard',
+                                size: 11
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e2e8f0'
+                            },
+                            ticks: {
+                                font: {
+                                    size: 9,
+                                    family: 'Pretendard'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 9,
+                                    family: 'Pretendard'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
